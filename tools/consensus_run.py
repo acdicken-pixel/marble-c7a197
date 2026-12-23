@@ -45,7 +45,7 @@ def log(msg):
 def run_cell(cell):
     with open(TMP, "w", encoding="utf-8") as f:
         f.write("const CELL = " + json.dumps(cell) + ";\n" + open(CELL_JS, encoding="utf-8").read())
-    env = dict(os.environ, PROBE_TIMEOUT=str(cell.get("timeout", 7200)), PROBE_STALL="900")   # 15 minutes with no worker task settled
+    env = dict(os.environ, PROBE_TIMEOUT=str(cell.get("timeout", 16000)), PROBE_STALL="900")   # 15 minutes with no worker task settled
     # In Chrome (13 Dec 2026): Edge 159's page crashed in about one long cell in five (an access violation in its compiled code; with
     # Maglev off too), which the run saw as a stalled page. Chrome 158 ran the worst cell 4 times clean, the same results, about 25% slower.
     env.setdefault("PROBE_BROWSER", "chrome")
