@@ -1,0 +1,7 @@
+# Line endings (housekeeping H5, 20 Dec 2026): every text file is stored and checked out with LF; git detects binaries.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.pdf binary
+*.zip binary
